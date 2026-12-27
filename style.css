@@ -145,3 +145,14 @@ form{justify-content:center}
 .socials img{border:0;background:transparent}
 .btn,.tix{text-shadow:none}
 @media (max-width:760px){.latest{grid-template-columns:minmax(0,300px)}.records{margin:0 auto}}
+
+.wrap section{text-align:left}
+.ptitle,h2,.about{margin-left:0}
+form,.records,.band{justify-content:flex-start}
+#latest h2{text-align:right;margin-right:0}
+#latest .latest{justify-content:end}
+@media (max-width:760px){
+  #latest h2{text-align:left}
+  #latest .latest{justify-content:start}
+  .records{margin:0}
+}
