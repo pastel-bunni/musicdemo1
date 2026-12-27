@@ -41,7 +41,7 @@
     '<path fill="none" d="M-10 -98L-16 -54M2 -108L0 -54M12 -96L17 -54"/></g>';
   var fence = "";
   for (var x = 0; x <= 1200; x += 34) if (x < 500 || x > 700) fence += "M" + x + " 800V735l3-10 3 10V800Z";
-
+ 
   var bars = "";
   for (var b = 1; b < 10; b++) {
     var bx = 510 + b * 18, top = 735 - 60 * Math.sin(Math.PI * b / 10);
@@ -56,9 +56,7 @@
     '<path fill="#000" stroke="#6a2a3a" stroke-width="1.5" d="M492 800V715H488V705H514V715H510V800ZM690 800V715H686V705H712V715H708V800Z"/>' +
     '<g fill="#000" stroke="#6a2a3a" stroke-width="1.5"><circle cx="501" cy="697" r="8"/><circle cx="699" cy="697" r="8"/></g>';
   document.body.insertAdjacentHTML("afterbegin",
-    '<svg id="yard" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050307"/><stop offset=".75" stop-color="#2a0710"/></linearGradient></defs>' +
-    '<rect width="1200" height="800" fill="url(#sky)"/>' +
+    '<svg id="yard" viewBox="0 420 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
     stones(back, .7, "#1c0a10", "#4a1c28", [[40, 1, 4], [130, 0, -5], [350, 2, 2], [420, 0, -3], [520, 1, 6], [690, 0, 4], [760, 0, -2], [1090, 1, -6], [1165, 0, 3]]) +
     hill(back, "#1c0a10") +
     stones(front, 1, "#14070c", "#55212e", [[60, 2, -2], [140, 0, 6], [400, 1, -7], [470, 0, 3], [730, 0, -5], [1080, 0, 2], [1150, 1, 7]]) +
@@ -70,7 +68,8 @@
 
   function place() {
     document.getElementById("tree").style.display = innerWidth <= 600 ? "none" : ""; 
-    var half = Math.min(600, 400 * innerWidth / innerHeight);
+    var box = document.getElementById("yard").getBoundingClientRect();
+    var half = box.width / 2 / Math.max(box.width / 1200, box.height / 380); 
     var scale = Math.max(.55, Math.min(1.15, half / 480));
     [["tree", -.88], ["angel", -.62], ["mausoleum", .62]].forEach(function (m) {
       var x = 600 + m[1] * half;
